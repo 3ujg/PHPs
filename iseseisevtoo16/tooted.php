@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iseseisevtöö</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+  <body>
+    <div class="container">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Something</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.php">Avaleht</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Tooted.php">Tooted</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Kontakt.php">Kontaktid</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Kalkulaator.php">Kalkulaator</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Ostukorv.php">Ostukorv</a>
+            </li>
+        </div>
+      </div>
+    </nav>
+
+    <?php
+    echo '<div class="row">';
+    
+    $file = fopen("crafts.csv", "r");
+    $first_line = true;
+    $loend = 0; // Counter for products
+    
+    while (($rida = fgetcsv($file)) !== FALSE && $loend < 12) {
+        if ($first_line) {
+            $first_line = false;
+            continue;
+        }
+        
+        $name = htmlspecialchars($rida[0]);
+        $price = number_format($rida[1], 2);
+        $desc = htmlspecialchars($rida[2]);
+
+        echo '<div class="card" style="width: 18rem;">';
+        echo '  <img src="..." class="card-img-top" alt="...">';
+        echo '  <div class="card-body">';
+        echo '    <h5 class="card-title">' . $name . '</h5>';
+        echo '    <p class="card-text">' . $desc . '</p>';
+        echo '    <p class="card-text">' . $price . ' €</p>';
+        echo '    <a href="#" class="btn btn-primary">Lisa ostukorvi</a>';
+        echo '  </div>';
+        echo '</div>';
+
+        $loend++;
+    }
+    
+    fclose($file);
+    echo '</div>';
+    ?>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
