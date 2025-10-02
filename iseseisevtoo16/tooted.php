@@ -40,7 +40,7 @@
     
     $file = fopen("crafts.csv", "r");
     $first_line = true;
-    $loend = 0; // Counter for products
+    $loend = 0;
     
     while (($rida = fgetcsv($file)) !== FALSE && $loend < 12) {
         if ($first_line) {
@@ -52,15 +52,61 @@
         $price = number_format($rida[1], 2);
         $desc = htmlspecialchars($rida[2]);
 
+
         echo '<div class="card" style="width: 18rem;">';
         echo '  <img src="..." class="card-img-top" alt="...">';
         echo '  <div class="card-body">';
         echo '    <h5 class="card-title">' . $name . '</h5>';
         echo '    <p class="card-text">' . $desc . '</p>';
         echo '    <p class="card-text">' . $price . ' €</p>';
-        echo '    <a href="#" class="btn btn-primary">Lisa ostukorvi</a>';
+
+        echo '<form method="post" action="">';
+        echo '<input type="hidden" name="product_name" value="' . $name . '">';
+        echo '<input type="hidden" name="product_price" value="' . $rida[1] . '">';
+        echo '<input type="hidden" name="product_desc" value="' . $desc . '">';
+        echo '<button type="submit" name="add_to_cart" class="btn btn-primary">Lisa ostukorvi</button>';
+        echo '</form>';
+
         echo '  </div>';
         echo '</div>';
+
+
+        if (isset($_POST['add_to_cart'])) {
+            $product_name = $_POST['product_name'];
+            $product_price = $_POST['product_price'];
+            $product_desc = $_POST['product_desc'];
+            
+            // Initialize cart if not already done
+            if (!isset($_SESSION['cart'])) {
+                $_SESSION['cart'] = [];
+            }
+            
+            // Add product to cart
+            $_SESSION['cart'][] = [
+                'name' => $product_name,
+                'price' => $product_price,
+                'desc' => $product_desc
+            ];
+            
+            echo '<div class="alert alert-success mt-2" role="alert">
+                    Toode "' . htmlspecialchars($product_name) . '" lisatud ostukorvi!
+                  </div>';
+        }
+        if (isset($_POST['add_to_cart'])) {
+        $order_data = array(
+                date('Y-m-d H:i:s'),
+                $_POST['product_name'],
+                $_POST['product_price'],
+                $_POST['product_desc'],
+                1 // quantity
+            );
+    
+    $file = fopen('orders.csv', 'a');
+    fputcsv($file, $order_data);
+    fclose($file);
+    
+    echo '<div class="alert alert-success">Tellimus salvestatud!</div>';
+}
 
         $loend++;
     }

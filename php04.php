@@ -8,13 +8,31 @@
   </head>
   <body>
     <h1>Harjutus 12</h1>
+    <h2>Sõiduaeg</h2>
+    <form action="#" method="post">
+            Algus<input type="datetime-local" name="algus" required>
+            Lõpp<input type="datetime-local" name="lopp" required>
+        <button type="submit" class="btn btn-primary">Arvuta</button>
+    </form>
+    <?php
+        if (isset($_POST["algus"]) && isset($_POST["lopp"])) {
+            $algus = new DateTime($_POST["algus"]);
+            $lopp = new DateTime($_POST["lopp"]);
+            if ($lopp > $algus) {
+                $vahe = $algus->diff($lopp);
+                echo "Sõiduaeg on ".$vahe->h." tundi ja ".$vahe->i." minutit"."<br>";
+            } else {
+                echo "Sa ei saa ajast tagasi minna!"."<br>";
+            }
+        }
+    ?>
+    <h2>Palkade võrdlus</h2>
     <?php
     $allikas = 'tootajad.csv';
     $mkokku = 0;
     $nkokku = 0;
     $mpalk = 0;
     $npalk = 0;
-
 
     if (($minu_csv = fopen($allikas, 'r')) !== false) {
         while (($rida = fgetcsv($minu_csv, 1000, ';')) !== false) {

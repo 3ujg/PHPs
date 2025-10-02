@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <h1>Harjutus 8</h1>
+    <?php
+      date_default_timezone_set('Europe/Tallinn');
+      $sp = mktime(17,31,0,3,20,2023);
+      echo "Kasutaja tehti: ".date('d.m.Y', $sp);
+      echo "<br>";
+      $synniaasta = new DateTime("20.03.2023 17:31");
+      $Praegu = new DateTime();
+      $vahe = $synniaasta->diff($Praegu);
+      $aasta = $vahe->y;
+      $kuu = $vahe->m;
+      $paev = $vahe->d;
+      echo "Kasutaja on $aasta aastat, $kuu kuud, ja $paev päeva vana";
+      echo "<br>";
+      function paevad($kaasta,$kkuu,$kpaev) {
+        $kl = new DateTime("18.06.2026");
+        $Praegu = new DateTime();
+        $kvahe = $Praegu->diff($kl);
+        return $kvahe->days;
+      }
+      $kaasta = 2026;
+      $kkuu = 6;
+      $kpaev = 18;
+      $kp = paevad($kaasta, $kkuu, $kpaev);
+      echo "Kooliaasta lõppeb $kp päeva pärast";
+    ?>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

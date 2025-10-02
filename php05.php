@@ -13,20 +13,20 @@
         $sinu_faili_nimi = $_FILES['minu_fail']['name'];
         $ajutine_fail= $_FILES['minu_fail']['tmp_name'];
         
-        $faili_suurus = $_FILES['minu_fail']['size'];
-        $max_suurus = 1048576;
+        $faili_suurus = $_FILES['minu_fail']['size'];	//faili suurus
+        $max_suurus = 1048576;							//seame lubatud failisuuruse piiri
         
-        $faili_tyyp = $_FILES['minu_fail']['type'];
+        $faili_tyyp = $_FILES['minu_fail']['type'];		//faili MIME tüüp
         
-        if($faili_suurus <= $max_suurus && $faili_tyyp=='image/jpg'){
-            $kataloog = 'pildid';
+        if($faili_suurus <= $max_suurus && ($faili_tyyp=='image/jpeg' || $faili_tyyp=='image/jpg')){
+            $kataloog = 'img';
             if(move_uploaded_file($ajutine_fail, $kataloog.'/'.$sinu_faili_nimi)){
                 echo 'Faili üleslaadimine oli edukas';	
             } else {
                 echo 'Faili üleslaadimine ebaõnnestus';
             }
         } else {
-            echo 'Faili ei letud üles!';	
+            echo 'Faili ei leitud üles!';	
         }
     }
     ?>
@@ -35,13 +35,11 @@
     <input type="submit" value="Lae üles!">
     </form>
     <?php
-    $kataloog = 'pildid';
+    $kataloog = 'img';
     $asukoht=opendir($kataloog);
     while($rida = readdir($asukoht)){
         if($rida!='.' && $rida!='..'){
-            echo '<a href="' . $kataloog . '/' . $rida . '" target="_blank"><img src="' . $kataloog . '/' . $rida . '" width="100" height="100" style="margin:5px"></a>';
             echo '<a href="'.$kataloog.'/'.$rida.'">'.$rida.'</a><br>';
-            
         }
     }
     ?>
